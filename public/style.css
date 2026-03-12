@@ -1,0 +1,257 @@
+:root {
+    --primary: #1DA1F2;
+    --primary-hover: #1A91DA;
+    --secondary: #657786;
+    --success: #17BF63;
+    --danger: #E0245E;
+    --bg: #F5F8FA;
+    --card-bg: #FFFFFF;
+    --text-main: #0F1419;
+    --text-light: #536471;
+    --border: #E1E8ED;
+    --shadow: 0 2px 10px rgba(0,0,0,0.08);
+    --shadow-hover: 0 4px 20px rgba(0,0,0,0.12);
+    --radius: 16px;
+    --radius-sm: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 60px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    background: rgba(29, 161, 242, 0.1);
+    color: var(--primary);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-box {
+    background: var(--bg);
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 20px;
+    transition: background 0.2s;
+}
+
+.nav-user:hover {
+    background: var(--bg);
+}
+
+.nav-user img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+/* Main Container */
+.container {
+    display: flex;
+    max-width: 1300px;
+    margin: 80px auto 20px;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+/* Sidebar */
+.sidebar-left, .sidebar-right {
+    width: 280px;
+    position: sticky;
+    top: 80px;
+    height: fit-content;
+}
+
+.sidebar-right {
+    display: block;
+}
+
+.profile-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.profile-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 3px solid var(--primary);
+}
+
+.profile-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.profile-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.profile-stats span {
+    font-size: 0.85rem;
+}
+
+.profile-stats strong {
+    color: var(--text-main);
+    margin-right: 3px;
+}
+
+.suggestions, .who-to-follow, .trending-topics {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.suggestions h4, .who-to-follow h4, .trending-topics h4 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+.suggestions ul {
+    list-style: none;
+}
+
+.suggestions li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--primary);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.suggestions li:hover {
+    color: var(--primary-hover);
+}
+
+/* Feed */
+.feed {
+    flex: 1;
+    max-width: 600px;
+}
+
+.create-post-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.input-group img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.input-wrapper {
+    flex: 1;
+}
+
+textarea {
+    width: 100%;
+    border: none;
+    resize: none;
+    font-size: 1.1rem;
+    outline: none;
+    background: transparent;
+    min-height: 80px;
+    font-family: inherit;
+}

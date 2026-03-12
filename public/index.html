@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialFlow - Connect & Share</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fas fa-paper-plane"></i> SocialFlow
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="#"><i class="fas fa-hashtag"></i> Explore</a>
+                <a href="#"><i class="fas fa-bell"></i> Notifications</a>
+                <a href="#"><i class="fas fa-envelope"></i> Messages</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="nav-user">
+                <img id="nav-avatar" src="" alt="User">
+                <span id="nav-username">Loading...</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar-left">
+            <div class="profile-card">
+                <img id="profile-avatar" src="" alt="Avatar">
+                <h3 id="profile-username">User</h3>
+                <p id="profile-handle">@handle</p>
+                <div class="profile-stats">
+                    <span><strong id="posts-count">0</strong> Posts</span>
+                    <span><strong id="followers-count">0</strong> Followers</span>
+                    <span><strong id="following-count">0</strong> Following</span>
+                </div>
+            </div>
+            
+            <div class="suggestions">
+                <h4><i class="fas fa-bolt"></i> Trending Now</h4>
+                <ul id="trending-list">
+                    <li>#Technology</li>
+                    <li>#SocialMedia</li>
+                    <li>#Coding</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Feed -->
+        <main class="feed">
+            <!-- Create Post -->
+            <div class="create-post-card">
+                <div class="input-group">
+                    <img id="create-avatar" src="" alt="Avatar">
+                    <div class="input-wrapper">
+                        <textarea id="post-input" placeholder="What's happening?"></textarea>
+                        <div class="post-tools">
+                            <div class="tools-left">
+                                <button class="tool-btn" onclick="document.getElementById('file-input').click()">
+                                    <i class="fas fa-image"></i>
+                                </button>
+                                <input type="file" id="file-input" accept="image/*" style="display: none;" onchange="handleImageUpload(this)">
+                                <button class="tool-btn">
+                                    <i class="fas fa-video"></i>
+                                </button>
+                                <button class="tool-btn">
+                                    <i class="fas fa-smile"></i>
+                                </button>
+                            </div>
+                            <button id="post-btn" class="primary-btn">Post</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed Filter -->
+            <div class="feed-tabs">
+                <button class="tab active" onclick="filterFeed('all')">All</button>
+                <button class="tab" onclick="filterFeed('following')">Following</button>
+                <button class="tab" onclick="filterFeed('verified')">Verified</button>
+            </div>
+
+            <!-- Posts Container -->
+            <div id="feed-container">
+                <!-- Posts will be loaded here -->
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading more posts...</p>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar-right">
+            <div class="search-box-large">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search SocialFlow">
+            </div>
+
+            <div class="who-to-follow">
+                <h4><i class="fas fa-user-plus"></i> Who to follow</h4>
+                <ul id="user-list">
+                    <!-- Users will be loaded here -->
+                </ul>
+            </div>
+
+            <div class="trending-topics">
+                <h4><i class="fas fa-fire"></i> Trending Topics</h4>
+                <div class="topic-item">
+                    <span class="topic-category">Technology</span>
+                    <span class="topic-name">#AIRevolution</span>
+                    <span class="topic-posts">12.5K posts</span>
+                </div>
+                <div class="topic-item">
+                    <span class="topic-category">Entertainment</span>
+                    <span class="topic-name">#NewMovie</span>
+                    <span class="topic-posts">8.2K posts</span>
+                </div>
+                <div class="topic-item">
+                    <span class="topic-category">Sports</span>
+                    <span class="topic-name">#WorldCup</span>
+                    <span class="topic-posts">25K posts</span>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Accessibility</a>
+                <p class="copyright">© 2024 SocialFlow</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Action successful!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
